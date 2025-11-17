@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全新升级的Professional Series萨克斯震撼上市 - 萨克斯资讯</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#D4AF37', // 金色作为主色调，体现萨克斯的金属质感和高端品质
+                        secondary: '#1A365D', // 深蓝色作为辅助色，代表专业和信赖
+                        neutral: {
+                            100: '#F5F7FA',
+                            200: '#E5E6EB',
+                            300: '#C9CDD4',
+                            400: '#86909C',
+                            500: '#4E5969',
+                            600: '#272E3B',
+                            700: '#1D2129',
+                            800: '#0A0C10',
+                        }
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'card': '0 4px 12px rgba(0, 0, 0, 0.08)',
+                        'card-hover': '0 8px 24px rgba(0, 0, 0, 0.12)',
+                    }
+                },
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-balance {
+                text-wrap: balance;
+            }
+            .text-gradient {
+                background-clip: text;
+                -webkit-background-clip: text;
+                color: transparent;
+            }
+            .transition-custom {
+                transition: all 0.3s ease;
+            }
+            .hover-scale {
+                transition: transform 0.3s ease;
+            }
+            .hover-scale:hover {
+                transform: scale(1.02);
+            }
+            .news-card-hover {
+                transition: all 0.3s ease;
+            }
+            .news-card-hover:hover {
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+                transform: translateY(-2px);
+            }
+            .animate-fade-in {
+                animation: fadeIn 0.5s ease-in-out;
+            }
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            .saxophone-bg {
+                background-image: url('https://picsum.photos/id/24/1920/1080');
+                background-size: cover;
+                background-position: center;
+                background-repeat: no-repeat;
+            }
+            .ellipsis-line {
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+        }
+    </style>
+</head>
+<body class="font-inter bg-neutral-100 text-neutral-700">
+    <!-- 导航栏 -->
+    <th:block th:replace="~{fragments/header :: header}"></th:block>
+
+    <!-- 英雄区域 -->
+    <section class="pt-24 md:pt-0 min-h-[30vh] flex items-center saxophone-bg relative">
+        <div class="absolute inset-0 bg-secondary/60"></div>
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-0 relative z-10">
+            <div class="max-w-4xl mx-auto text-white">
+                <h1 class="text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-tight">
+                    企业新闻
+                </h1>
+            </div>
+        </div>
+    </section>
+
+    <!-- 主要内容区 -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- 新闻内容 -->
+                <div class="w-full lg:w-8/12">
+                    <article class="bg-white rounded-xl shadow-card p-8">
+                        <!-- 面包屑导航和文章标题 -->
+                        <div class="mb-8">
+                            <nav class="flex mb-4 text-sm" aria-label="Breadcrumb">
+                                <ol class="inline-flex items-center space-x-1 md:space-x-3">
+                                    <li class="inline-flex items-center">
+                                        <a href="#" class="inline-flex items-center text-neutral-600 hover:text-primary">
+                                            <i class="fa fa-home mr-2"></i>
+                                            首页
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <div class="flex items-center">
+                                            <i class="fa fa-angle-right mx-2"></i>
+                                            <a href="#" class="text-neutral-600 hover:text-primary">企业新闻</a>
+                                        </div>
+                                    </li>
+                                </ol>
+                            </nav>
+                            
+                            <h1 class="text-[clamp(1.5rem,3vw,2.25rem)] font-bold leading-tight mb-4">
+                                全新升级的Professional Series萨克斯震撼上市
+                            </h1>
+                            
+                            <div class="flex flex-wrap items-center text-neutral-500 mb-6">
+                                <div class="flex items-center mr-6 mb-2 sm:mb-0">
+                                    <i class="fa fa-calendar-o mr-1"></i>
+                                    <span>2025-07-15</span>
+                                </div>
+                                <div class="flex items-center mr-6 mb-2 sm:mb-0">
+                                    <i class="fa fa-user-o mr-1"></i>
+                                    <span>市场部</span>
+                                </div>
+                                <div class="flex items-center mr-6 mb-2 sm:mb-0">
+                                    <i class="fa fa-eye mr-1"></i>
+                                    <span>2.3k</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fa fa-comment-o mr-1"></i>
+                                    <span>24</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-8">
+                            <img src="https://picsum.photos/id/1005/1200/600" alt="全新升级的Professional Series萨克斯" class="w-full h-auto rounded-lg mb-6">
+                            <p class="text-sm text-neutral-500 text-center">全新升级的Professional Series萨克斯震撼上市</p>
+                        </div>
+                        
+                        <div class="prose max-w-none">
+                            <p class="text-lg mb-6">2025年7月15日，我们很高兴地宣布，经过多年研发和测试的全新升级Professional Series萨克斯正式上市！本次升级在保持原有经典设计的基础上，对按键系统、音色管等核心部件进行了优化，使演奏更加流畅，音色更加饱满。</p>
+                            
+                            <h2 class="text-2xl font-bold mb-4 mt-8">核心升级亮点</h2>
+                            
+                            <h3 class="text-xl font-semibold mb-3 mt-6">1. 全新按键系统</h3>
+                            <p class="mb-4">我们采用了最新研发的高精度按键系统，经过精密计算和测试，使按键的触感更加轻盈灵敏，反应速度提升了20%，让演奏者能够更加轻松地完成复杂的演奏技巧。</p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                                <img src="https://picsum.photos/id/365/600/400" alt="萨克斯按键系统特写" class="rounded-lg">
+                                <img src="https://picsum.photos/id/433/600/400" alt="萨克斯按键系统细节" class="rounded-lg">
+                            </div>
+                            
+                            <h3 class="text-xl font-semibold mb-3 mt-6">2. 优化的音色管设计</h3>
+                            <p class="mb-4">通过对音色管的形状和材料进行优化，使萨克斯的音色更加丰富饱满，音域更加宽广。无论是柔和的抒情曲还是激昂的爵士乐，都能完美驾驭。</p>
+                            
+                            <h3 class="text-xl font-semibold mb-3 mt-6">3. 高品质材料</h3>
+                            <p class="mb-4">Professional Series萨克斯采用精选的黄铜材料，经过特殊处理，不仅提高了乐器的抗腐蚀性，还赋予了乐器更加温暖、丰富的音色。同时，我们还在关键部位使用了高级合金材料，确保乐器的稳定性和耐用性。</p>
+                            
+                            <h2 class="text-2xl font-bold mb-4 mt-8">产品系列</h2>
+                            <p class="mb-4">本次升级的Professional Series萨克斯包括以下型号：</p>
+                            <ul class="list-disc pl-5 mb-6 space-y-2">
+                                <li><strong>PS-800 Alto Saxophone</strong> - 中音萨克斯，适合初学者和专业演奏者</li>
+                                <li><strong>PS-800 Tenor Saxophone</strong> - 次中音萨克斯，音色温暖，表现力强</li>
+                                <li><strong>PS-800 Soprano Saxophone</strong> - 高音萨克斯，适合演奏爵士乐和古典音乐</li>
+                                <li><strong>PS-800 Baritone Saxophone</strong> - 上低音萨克斯，音色深沉，适合演奏低音部分</li>
+                            </ul>
+                            
+                            <h2 class="text-2xl font-bold mb-4 mt-8">艺术家评价</h2>
+                            <blockquote class="border-l-4 border-primary pl-4 italic text-neutral-600 mb-6">
+                                "全新升级的Professional Series萨克斯是我演奏生涯中用过的最出色的乐器之一。它的音色丰富饱满，按键系统非常流畅，让我能够更加自由地表达音乐情感。我相信这款乐器会受到广大萨克斯爱好者的喜爱。"
+                                <footer class="text-right font-medium mt-2">— 马克·琼斯，国际知名萨克斯演奏家</footer>
+                            </blockquote>
+                            
+                            <h2 class="text-2xl font-bold mb-4 mt-8">上市信息</h2>
+                            <p class="mb-4">全新升级的Professional Series萨克斯将于即日起在全球各大乐器店和官方网站开始发售。建议零售价从¥12,800元起，具体价格请咨询当地经销商。</p>
+                            
+                            <div class="bg-neutral-100 rounded-lg p-6 mb-6">
+                                <h3 class="text-xl font-semibold mb-3">首发优惠活动</h3>
+                                <p class="mb-2">为庆祝Professional Series萨克斯上市，我们特别推出以下优惠活动：</p>
+                                <ul class="list-disc pl-5 space-y-1">
+                                    <li>活动期间购买任意一款Professional Series萨克斯，即可获赠高级萨克斯笛头和保养套装</li>
+                                    <li>前100名购买者还将获得由国际知名萨克斯演奏家马克·琼斯亲自录制的教学视频</li>
+                                    <li>购买乐器可享受24期免息分期付款</li>
+                                </ul>
+                                <p class="mt-4 text-sm text-neutral-500">活动时间：2025年7月15日-2025年8月15日</p>
+                            </div>
+                            
+                            <h2 class="text-2xl font-bold mb-4 mt-8">关于我们</h2>
+                            <p class="mb-4">我们是全球领先的萨克斯制造商，拥有超过50年的历史。我们致力于为音乐爱好者提供高品质的乐器和专业的音乐服务。无论是初学者还是专业演奏家，我们都能为您提供最适合的乐器和支持。</p>
+                        </div>
+                        
+                        <div class="mt-12 pt-8 border-t border-neutral-200">
+                            <div class="flex flex-wrap gap-2 mb-8">
+                                <span class="text-sm font-medium">标签:</span>
+                                <a href="#" class="px-3 py-1 bg-neutral-100 text-neutral-700 text-sm rounded-full hover:bg-primary hover:text-white transition-custom">新品发布</a>
+                                <a href="#" class="px-3 py-1 bg-neutral-100 text-neutral-700 text-sm rounded-full hover:bg-primary hover:text-white transition-custom">萨克斯</a>
+                                <a href="#" class="px-3 py-1 bg-neutral-100 text-neutral-700 text-sm rounded-full hover:bg-primary hover:text-white transition-custom">Professional Series</a>
+                                <a href="#" class="px-3 py-1 bg-neutral-100 text-neutral-700 text-sm rounded-full hover:bg-primary hover:text-white transition-custom">乐器</a>
+                            </div>
+                            
+                            <div class="flex justify-between items-center">
+                                <a href="#" class="flex items-center text-primary hover:text-primary/80 font-medium">
+                                    <i class="fa fa-angle-left mr-2"></i>
+                                    上一篇：国际知名萨克斯演奏家马克·琼斯签约成为品牌代言人
+                                </a>
+                                <a href="#" class="flex items-center text-primary hover:text-primary/80 font-medium">
+                                    下一篇：2025萨克斯国际音乐节将于9月在上海举办
+                                    <i class="fa fa-angle-right ml-2"></i>
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <!-- 评论区 -->
+                        <div class="mt-12 pt-8 border-t border-neutral-200">
+                            <h3 class="text-xl font-semibold mb-6">评论 (24)</h3>
+                            
+                            <div class="space-y-6 mb-8">
+                                <!-- 评论项 1 -->
+                                <div class="bg-neutral-50 rounded-lg p-6">
+                                    <div class="flex flex-col sm:flex-row sm:items-start">
+                                        <img src="https://picsum.photos/id/1027/60/60" alt="用户头像" class="w-12 h-12 rounded-full object-cover mr-4 mb-3 sm:mb-0">
+                                        <div class="flex-1">
+                                            <div class="flex flex-wrap justify-between items-center mb-2">
+                                                <h4 class="font-medium">李小明</h4>
+                                                <span class="text-sm text-neutral-500">2025-07-16 10:23</span>
+                                            </div>
+                                            <p class="text-neutral-700 mb-3">这款萨克斯看起来太棒了！我一直在用你们家的入门款，非常期待升级到Professional Series。请问首发优惠活动可以在官网使用吗？</p>
+                                            <div class="flex items-center text-sm">
+                                                <button class="text-primary hover:text-primary/80 flex items-center">
+                                                    <i class="fa fa-thumbs-up mr-1"></i> 32
+                                                </button>
+                                                <button class="text-neutral-500 hover:text-primary ml-4 flex items-center">
+                                                    <i class="fa fa-reply mr-1"></i> 回复
+                                                </button>
+                                            </div>
+                                            
+                                            <!-- 回复 -->
+                                            <div class="mt-4 pl-4 border-l-2 border-neutral-200">
+                                                <div class="flex flex-col sm:flex-row sm:items-start">
+                                                    <img src="https://picsum.photos/id/1025/40/40" alt="管理员头像" class="w-8 h-8 rounded-full object-cover mr-3 mb-3 sm:mb-0">
+                                                    <div class="flex-1">
+                                                        <div class="flex flex-wrap justify-between items-center mb-1">
+                                                            <h5 class="font-medium text-sm">萨克斯资讯官方</h5>
+                                                            <span class="text-xs text-neutral-500">2025-07-16 15:42</span>
+                                                        </div>
+                                                        <p class="text-neutral-700 text-sm">您好，首发优惠活动可以在官网和线下授权店使用。请在下单时备注"首发优惠"即可享受相关福利。</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- 评论项 2 -->
+                                <div class="bg-neutral-50 rounded-lg p-6">
+                                    <div class="flex flex-col sm:flex-row sm:items-start">
+                                        <img src="https://picsum.photos/id/1062/60/60" alt="用户头像" class="w-12 h-12 rounded-full object-cover mr-4 mb-3 sm:mb-0">
+                                        <div class="flex-1">
+                                            <div class="flex flex-wrap justify-between items-center mb-2">
+                                                <h4 class="font-medium">张教授</h4>
+                                                <span class="text-sm text-neutral-500">2025-07-15 18:35</span>
+                                            </div>
+                                            <p class="text-neutral-700 mb-3">作为一名音乐教师，我非常关注萨克斯的品质。这款Professional Series看起来在设计上有很多创新，特别是按键系统的优化。我已经推荐给我的学生们了。</p>
+                                            <div class="flex items-center text-sm">
+                                                <button class="text-primary hover:text-primary/80 flex items-center">
+                                                    <i class="fa fa-thumbs-up mr-1"></i> 47
+                                                </button>
+                                                <button class="text-neutral-500 hover:text-primary ml-4 flex items-center">
+                                                    <i class="fa fa-reply mr-1"></i> 回复
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- 评论项 3 -->
+                                <div class="bg-neutral-50 rounded-lg p-6">
+                                    <div class="flex flex-col sm:flex-row sm:items-start">
+                                        <img src="https://picsum.photos/id/1074/60/60" alt="用户头像" class="w-12 h-12 rounded-full object-cover mr-4 mb-3 sm:mb-0">
+                                        <div class="flex-1">
+                                            <div class="flex flex-wrap justify-between items-center mb-2">
+                                                <h4 class="font-medium">王乐乐</h4>
+                                                <span class="text-sm text-neutral-500">2025-07-15 16:12</span>
+                                            </div>
+                                            <p class="text-neutral-700 mb-3">我是一名爵士乐爱好者，一直梦想拥有一支专业级的萨克斯。这款产品正好满足了我的需求，特别是音色管的优化让我非常期待。请问什么时候可以在上海的实体店体验呢？</p>
+                                            <div class="flex items-center text-sm">
+                                                <button class="text-primary hover:text-primary/80 flex items-center">
+                                                    <i class="fa fa-thumbs-up mr-1"></i> 28
+                                                </button>
+                                                <button class="text-neutral-500 hover:text-primary ml-4 flex items-center">
+                                                    <i class="fa fa-reply mr-1"></i> 回复
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 评论表单 -->
+                            <div class="bg-white rounded-lg p-6 border border-neutral-200">
+                                <h4 class="text-lg font-semibold mb-4">发表评论</h4>
+                                <form>
+                                    <div class="mb-4">
+                                        <textarea placeholder="请输入您的评论..." class="w-full p-3 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary resize-none" rows="4"></textarea>
+                                    </div>
+                                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                                        <div class="flex flex-col sm:flex-row space-x-0 sm:space-x-4 gap-3 w-full sm:w-auto">
+                                            <input type="text" placeholder="昵称" class="w-full sm:w-36 p-3 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary">
+                                            <input type="email" placeholder="邮箱" class="w-full sm:w-36 p-3 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary">
+                                        </div>
+                                        <button type="submit" class="w-full sm:w-auto px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary/90 transition-custom">
+                                            提交评论
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                
+                <!-- 侧边栏 -->
+                <div class="w-full lg:w-4/12 space-y-8">
+                    <!-- 搜索框 -->
+                    <div class="bg-white rounded-xl shadow-card p-6">
+                        <h3 class="text-lg font-semibold mb-4">搜索新闻</h3>
+                        <div class="relative">
+                            <input type="text" placeholder="输入关键词搜索..." class="w-full py-3 pl-12 pr-4 rounded-lg border border-neutral-300 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-custom">
+                            <i class="fa fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-neutral-400"></i>
+                        </div>
+                    </div>
+                    
+                    <!-- 分类 -->
+                    <div class="bg-white rounded-xl shadow-card p-6">
+                        <h3 class="text-lg font-semibold mb-4">新闻分类</h3>
+                        <ul class="space-y-3">
+                            <li>
+                                <a href="#" class="flex justify-between items-center py-2 px-4 rounded-lg bg-primary/10 text-primary font-medium">
+                                    <span>全部新闻</span>
+                                    <span>48</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="flex justify-between items-center py-2 px-4 rounded-lg hover:bg-neutral-100 transition-custom">
+                                    <span>企业动态</span>
+                                    <span>12</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="flex justify-between items-center py-2 px-4 rounded-lg hover:bg-neutral-100 transition-custom">
+                                    <span>产品发布</span>
+                                    <span>15</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="flex justify-between items-center py-2 px-4 rounded-lg hover:bg-neutral-100 transition-custom">
+                                    <span>行业资讯</span>
+                                    <span>9</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="flex justify-between items-center py-2 px-4 rounded-lg hover:bg-neutral-100 transition-custom">
+                                    <span>活动预告</span>
+                                    <span>6</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="flex justify-between items-center py-2 px-4 rounded-lg hover:bg-neutral-100 transition-custom">
+                                    <span>艺术家合作</span>
+                                    <span>6</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- 热门标签 -->
+                    <div class="bg-white rounded-xl shadow-card p-6">
+                        <h3 class="text-lg font-semibold mb-4">热门标签</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <a href="#" class="px-4 py-2 rounded-full bg-neutral-100 text-neutral-700 text-sm hover:bg-primary hover:text-white transition-custom">新品发布</a>
+                            <a href="#" class="px-4 py-2 rounded-full bg-neutral-100 text-neutral-700 text-sm hover:bg-primary hover:text-white transition-custom">萨克斯音乐节</a>
+                            <a href="#" class="px-4 py-2 rounded-full bg-neutral-100 text-neutral-700 text-sm hover:bg-primary hover:text-white transition-custom">艺术家合作</a>
+                            <a href="#" class="px-4 py-2 rounded-full bg-neutral-100 text-neutral-700 text-sm hover:bg-primary hover:text-white transition-custom">教育</a>
+                            <a href="#" class="px-4 py-2 rounded-full bg-neutral-100 text-neutral-700 text-sm hover:bg-primary hover:text-white transition-custom">技术创新</a>
+                            <a href="#" class="px-4 py-2 rounded-full bg-neutral-100 text-neutral-700 text-sm hover:bg-primary hover:text-white transition-custom">生产基地</a>
+                            <a href="#" class="px-4 py-2 rounded-full bg-neutral-100 text-neutral-700 text-sm hover:bg-primary hover:text-white transition-custom">金色限量版</a>
+                            <a href="#" class="px-4 py-2 rounded-full bg-neutral-100 text-neutral-700 text-sm hover:bg-primary hover:text-white transition-custom">青少年比赛</a>
+                            <a href="#" class="px-4 py-2 rounded-full bg-neutral-100 text-neutral-700 text-sm hover:bg-primary hover:text-white transition-custom">研发中心</a>
+                            <a href="#" class="px-4 py-2 rounded-full bg-neutral-100 text-neutral-700 text-sm hover:bg-primary hover:text-white transition-custom">市场报告</a>
+                        </div>
+                    </div>
+                    
+                    <!-- 热门新闻 -->
+                    <div class="bg-white rounded-xl shadow-card p-6">
+                        <h3 class="text-lg font-semibold mb-4">热门新闻</h3>
+                        <div class="space-y-4">
+                            <a href="#" class="flex gap-3 group">
+                                <img src="https://picsum.photos/id/433/100/100" alt="热门新闻配图" class="w-20 h-20 object-cover rounded-lg">
+                                <div>
+                                    <h4 class="font-medium text-neutral-800 group-hover:text-primary transition-custom line-clamp-2">全球萨克斯市场报告：亚洲地区需求增长迅猛，年增长率达8.5%</h4>
+                                    <p class="text-sm text-neutral-500 mt-1">2025-07-05</p>
+                                </div>
+                            </a>
+                            <a href="#" class="flex gap-3 group">
+                                <img src="https://picsum.photos/id/1015/100/100" alt="热门新闻配图" class="w-20 h-20 object-cover rounded-lg">
+                                <div>
+                                    <h4 class="font-medium text-neutral-800 group-hover:text-primary transition-custom line-clamp-2">国际知名萨克斯演奏家马克·琼斯签约成为品牌代言人</h4>
+                                    <p class="text-sm text-neutral-500 mt-1">2025-07-12</p>
+                                </div>
+                            </a>
+                            <a href="#" class="flex gap-3 group">
+                                <img src="https://picsum.photos/id/342/100/100" alt="热门新闻配图" class="w-20 h-20 object-cover rounded-lg">
+                                <div>
+                                    <h4 class="font-medium text-neutral-800 group-hover:text-primary transition-custom line-clamp-2">全新Junior Series儿童萨克斯上市，专为初学者设计</h4>
+                                    <p class="text-sm text-neutral-500 mt-1">2025-07-03</p>
+                                </div>
+                            </a>
+                            <a href="#" class="flex gap-3 group">
+                                <img src="https://picsum.photos/id/180/100/100" alt="热门新闻配图" class="w-20 h-20 object-cover rounded-lg">
+                                <div>
+                                    <h4 class="font-medium text-neutral-800 group-hover:text-primary transition-custom line-clamp-2">2025萨克斯国际音乐节将于9月在上海举办，公司将携新品参展</h4>
+                                    <p class="text-sm text-neutral-500 mt-1">2025-07-10</p>
+                                </div>
+                            </a>
+                            <a href="#" class="flex gap-3 group">
+                                <img src="https://picsum.photos/id/325/100/100" alt="热门新闻配图" class="w-20 h-20 object-cover rounded-lg">
+                                <div>
+                                    <h4 class="font-medium text-neutral-800 group-hover:text-primary transition-custom line-clamp-2">公司研发中心荣获"国家级技术创新中心"称号</h4>
+                                    <p class="text-sm text-neutral-500 mt-1">2025-07-08</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- 订阅 -->
+                    <div class="bg-gradient-to-br from-primary/90 to-secondary rounded-xl shadow-card p-6 text-white">
+                        <h3 class="text-lg font-semibold mb-3">订阅新闻</h3>
+                        <p class="text-white/80 mb-4">订阅我们的新闻简报，获取最新的萨克斯资讯和活动预告。</p>
+                        <form class="space-y-3">
+                            <input type="email" placeholder="您的邮箱地址" class="w-full py-3 px-4 rounded-lg border border-white/30 bg-white/10 focus:outline-none focus:ring-2 focus:ring-white/50 text-white placeholder-white/60">
+                            <button type="submit" class="w-full py-3 px-4 bg-white text-secondary font-medium rounded-lg hover:bg-white/90 transition-custom">
+                                立即订阅
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <!-- 企业日历 -->
+                    <div class="bg-white rounded-xl shadow-card p-6">
+                        <h3 class="text-lg font-semibold mb-4">企业日历</h3>
+                        <div class="space-y-4">
+                            <!-- 日历项 - 针对移动端优化 -->
+                            <div class="flex items-center gap-3">
+                                <div class="flex-shrink-0 bg-primary/10 text-primary rounded-lg p-2 text-center w-16 h-16 flex flex-col justify-center">
+                                    <span class="block text-sm font-bold">7</span>
+                                    <span class="block text-xs">月</span>
+                                    <span class="block text-lg font-bold">15</span>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <h4 class="font-medium ellipsis-line">新品发布会</h4>
+                                    <p class="text-sm text-neutral-500 ellipsis-line">Professional Series萨克斯上市</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center gap-3">
+                                <div class="flex-shrink-0 bg-blue-100 text-blue-700 rounded-lg p-2 text-center w-16 h-16 flex flex-col justify-center">
+                                    <span class="block text-sm font-bold">9</span>
+                                    <span class="block text-xs">月</span>
+                                    <span class="block text-lg font-bold">15-20</span>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <h4 class="font-medium ellipsis-line">萨克斯国际音乐节</h4>
+                                    <p class="text-sm text-neutral-500 ellipsis-line">上海国际会展中心</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center gap-3">
+                                <div class="flex-shrink-0 bg-green-100 text-green-700 rounded-lg p-2 text-center w-16 h-16 flex flex-col justify-center">
+                                    <span class="block text-sm font-bold">10</span>
+                                    <span class="block text-xs">月</span>
+                                    <span class="block text-lg font-bold">10</span>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <h4 class="font-medium ellipsis-line">"萨克斯之夏"总决赛</h4>
+                                    <p class="text-sm text-neutral-500 ellipsis-line">北京音乐厅</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center gap-3">
+                                <div class="flex-shrink-0 bg-purple-100 text-purple-700 rounded-lg p-2 text-center w-16 h-16 flex flex-col justify-center">
+                                    <span class="block text-sm font-bold">12</span>
+                                    <span class="block text-xs">月</span>
+                                    <span class="block text-lg font-bold">5</span>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <h4 class="font-medium ellipsis-line">年度经销商大会</h4>
+                                    <p class="text-sm text-neutral-500 ellipsis-line">广州</p>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="#" class="mt-4 inline-block text-primary font-medium hover:underline">查看更多活动</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 相关推荐 -->
+    <section class="py-16 bg-neutral-100">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-[clamp(1.75rem,3vw,2.5rem)] font-bold text-neutral-800 mb-4">相关推荐</h2>
+                <p class="text-neutral-600 max-w-3xl mx-auto">更多您可能感兴趣的萨克斯资讯和产品信息</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 推荐项 1 -->
+                <article class="bg-white rounded-xl overflow-hidden shadow-card news-card-hover">
+                    <div class="relative">
+                        <img src="https://picsum.photos/id/1015/600/400" alt="国际知名萨克斯演奏家马克·琼斯签约成为品牌代言人" class="w-full h-48 object-cover">
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3 py-1 bg-blue-100 text-blue-700 text-xs font-medium rounded-full">艺术家合作</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-neutral-500 mb-3">
+                            <span>2025-07-12</span>
+                            <span class="ml-auto flex items-center">
+                                <i class="fa fa-eye mr-1"></i> 3.5k
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 hover:text-primary transition-custom">
+                            <a href="#">国际知名萨克斯演奏家马克·琼斯签约成为品牌代言人</a>
+                        </h3>
+                        <p class="text-neutral-600 mb-4 line-clamp-2">
+                            我们荣幸地宣布，国际知名萨克斯演奏家马克·琼斯正式签约成为我们的品牌代言人。马克·琼斯曾与多个世界顶级交响乐团合作演出...
+                        </p>
+                        <a href="#" class="text-primary hover:text-primary/80 text-sm font-medium flex items-center">
+                            阅读全文 <i class="fa fa-angle-right ml-1"></i>
+                        </a>
+                    </div>
+                </article>
+                
+                <!-- 推荐项 2 -->
+                <article class="bg-white rounded-xl overflow-hidden shadow-card news-card-hover">
+                    <div class="relative">
+                        <img src="https://picsum.photos/id/325/600/400" alt="公司研发中心荣获国家级技术创新中心称号" class="w-full h-48 object-cover">
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3 py-1 bg-red-100 text-red-700 text-xs font-medium rounded-full">企业动态</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-neutral-500 mb-3">
+                            <span>2025-07-08</span>
+                            <span class="ml-auto flex items-center">
+                                <i class="fa fa-eye mr-1"></i> 2.7k
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 hover:text-primary transition-custom">
+                            <a href="#">公司研发中心荣获"国家级技术创新中心"称号</a>
+                        </h3>
+                        <p class="text-neutral-600 mb-4 line-clamp-2">
+                            经过严格评审，我们公司的研发中心被国家科技部授予"国家级技术创新中心"称号。这一荣誉的获得，是对我们多年来在萨克斯研发领域持续投入和创新的高度肯定...
+                        </p>
+                        <a href="#" class="text-primary hover:text-primary/80 text-sm font-medium flex items-center">
+                            阅读全文 <i class="fa fa-angle-right ml-1"></i>
+                        </a>
+                    </div>
+                </article>
+                
+                <!-- 推荐项 3 -->
+                <article class="bg-white rounded-xl overflow-hidden shadow-card news-card-hover">
+                    <div class="relative">
+                        <img src="https://picsum.photos/id/433/600/400" alt="全球萨克斯市场报告：亚洲地区需求增长迅猛，年增长率达8.5%" class="w-full h-48 object-cover">
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3 py-1 bg-purple-100 text-purple-700 text-xs font-medium rounded-full">行业资讯</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-neutral-500 mb-3">
+                            <span>2025-07-05</span>
+                            <span class="ml-auto flex items-center">
+                                <i class="fa fa-eye mr-1"></i> 4.2k
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 hover:text-primary transition-custom">
+                            <a href="#">全球萨克斯市场报告：亚洲地区需求增长迅猛，年增长率达8.5%</a>
+                        </h3>
+                        <p class="text-neutral-600 mb-4 line-clamp-2">
+                            最新发布的全球萨克斯市场研究报告显示，亚洲地区已成为全球最大的萨克斯消费市场，年增长率达到8.5%。其中，中国市场表现尤为突出...
+                        </p>
+                        <a href="#" class="text-primary hover:text-primary/80 text-sm font-medium flex items-center">
+                            阅读全文 <i class="fa fa-angle-right ml-1"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <th:block th:replace="fragments/footer :: footer"></th:block>
+
+    <script>
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white', 'shadow-md');
+                navbar.classList.remove('bg-white/90');
+            } else {
+                navbar.classList.remove('bg-white', 'shadow-md');
+                navbar.classList.add('bg-white/90');
+            }
+        });
+        
+        // 移动端菜单切换
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // 评论表单提交
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('评论提交成功！我们会尽快审核您的评论。');
+            this.reset();
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+    

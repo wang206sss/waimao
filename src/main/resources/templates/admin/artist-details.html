@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>艺术家详情管理 - 管理后台</title>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#1E40AF',
+                        indigo: {
+                            900: '#1E293B',
+                            500: '#6366F1'
+                        },
+                        blue: {
+                            900: '#0F172A',
+                            500: '#3B82F6'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .sidebar-active {
+                @apply bg-blue-900 border-l-4 border-blue-500;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <div class="flex h-screen overflow-hidden">
+        <!-- 侧边栏 -->
+        <div th:replace="fragments/sidebar :: sidebar"></div>
+
+        <!-- 主内容区 -->
+        <div class="flex-1 flex flex-col overflow-hidden ml-64">
+            <!-- 顶部导航 -->
+            <header class="bg-white shadow-sm z-10">
+                <div class="flex items-center justify-between h-16 px-6">
+                    <div class="flex items-center">
+                        <a href="/admin/artists" class="text-gray-600 hover:text-gray-900 mr-4">
+                            <i class="fa fa-arrow-left"></i>
+                        </a>
+                        <h1 class="text-xl font-semibold text-gray-800">艺术家详情管理</h1>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <button class="bg-gray-200 hover:bg-gray-300 text-gray-800 px-4 py-2 rounded-md transition-colors mr-2">
+                            <i class="fa fa-times mr-1"></i> 取消
+                        </button>
+                        <button class="bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-md transition-colors">
+                            <i class="fa fa-save mr-1"></i> 保存修改
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 内容区域 -->
+            <main class="flex-1 overflow-y-auto p-6 bg-gray-50">
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="p-6">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                            <!-- 左侧：艺术家图片 -->
+                            <div class="md:col-span-1">
+                                <div class="bg-gray-100 rounded-lg p-4 flex flex-col items-center">
+                                    <div class="relative w-48 h-48 mb-4">
+                                        <img src="https://picsum.photos/id/1025/200/200" alt="艺术家照片" class="w-full h-full object-cover rounded-lg">
+                                        <div class="absolute bottom-0 right-0 bg-primary text-white rounded-full p-2 cursor-pointer hover:bg-primary/90 transition-colors">
+                                            <i class="fa fa-camera"></i>
+                                        </div>
+                                    </div>
+                                    <p class="text-sm text-gray-500 text-center">点击相机图标更换图片</p>
+                                    <input type="file" class="hidden" id="imageUpload">
+                                </div>
+                            </div>
+
+                            <!-- 右侧：艺术家信息表单 -->
+                            <div class="md:col-span-2">
+                                <div class="space-y-6">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">艺术家名称</label>
+                                        <input type="text" value="马克·特纳" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary/50">
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">艺术家简介</label>
+                                        <textarea rows="4" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary/50">马克·特纳是当代最具影响力的萨克斯演奏家之一，以其独特的音色和创新的演奏技巧闻名于世。</textarea>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">代表作品</label>
+                                        <input type="text" value="《午夜萨克斯》,《蓝色忧郁》" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary/50">
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">活跃年代</label>
+                                        <input type="text" value="2000-至今" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary/50">
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">是否显示在前端</label>
+                                        <div class="flex items-center space-x-4">
+                                            <label class="inline-flex items-center">
+                                                <input type="radio" name="visibility" checked class="text-primary focus:ring-primary">
+                                                <span class="ml-2">是</span>
+                                            </label>
+                                            <label class="inline-flex items-center">
+                                                <input type="radio" name="visibility" class="text-primary focus:ring-primary">
+                                                <span class="ml-2">否</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

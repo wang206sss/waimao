@@ -1,0 +1,75 @@
+<div th:fragment="sidebar">
+    <!-- 侧边栏 -->
+    <div class="sidebar bg-gray-800 text-white w-64 h-full fixed top-0 left-0 z-50">
+        <div class="flex items-center justify-center h-16 bg-gray-700/80">
+            <i class="fa fa-music text-primary text-2xl mr-2"></i>
+            <span class="text-xl font-bold">管理后台</span>
+        </div>
+        
+        <nav class="mt-8">
+            <a href="/admin" class="flex items-center px-6 py-3 hover:bg-white/10 transition-colors" th:classappend="${activePage == 'dashboard' ? 'bg-blue-900 border-l-4 border-blue-500' : ''}">
+                <i class="fa fa-dashboard mr-3"></i>
+                仪表盘
+            </a>
+            <div class="relative group">
+                <button class="flex items-center justify-between w-full px-6 py-3 hover:bg-white/10 transition-colors" th:classappend="${activePage == 'products' || activePage == 'featured_products' || activePage == 'categories' || activePage == 'new-categories' ? 'bg-blue-900 border-l-4 border-blue-500' : ''}">
+                    <div class="flex items-center">
+                        <i class="fa fa-cube mr-3"></i>
+                        产品管理
+                    </div>
+                    <i class="fa fa-chevron-down text-xs transition-transform group-hover:rotate-180"></i>
+                </button>
+                <div class="absolute left-full top-0 w-64 bg-gray-800 border-l border-gray-700 shadow-lg hidden group-hover:block z-10">
+                    <a href="/admin/products" class="flex items-center px-6 py-3 hover:bg-white/10 transition-colors" th:classappend="${activePage == 'products' ? 'bg-blue-900 border-l-4 border-blue-500' : ''}">
+                        <i class="fa fa-list-ul mr-3"></i>
+                        产品列表
+                    </a>
+                    <a href="/admin/products/featured" class="flex items-center px-6 py-3 hover:bg-white/10 transition-colors" th:classappend="${activePage == 'featured_products' ? 'bg-blue-900 border-l-4 border-blue-500' : ''}">
+                        <i class="fa fa-star mr-3"></i>
+                        特色产品管理
+                    </a>
+                    <a href="/admin/new-categories" class="flex items-center px-6 py-3 hover:bg-white/10 transition-colors" th:classappend="${activePage == 'new-categories' ? 'bg-blue-900 border-l-4 border-blue-500' : ''}">
+                        <i class="fa fa-tags mr-3"></i>
+                        分类管理
+                    </a>
+                </div>
+            </div>
+            <a href="/admin/anti-counterfeit" class="flex items-center px-6 py-3 hover:bg-white/10 transition-colors" th:classappend="${activePage == 'anti-counterfeit' ? 'bg-indigo-900 border-l-4 border-indigo-500' : ''}">
+                <i class="fa fa-shield mr-3"></i>
+                防伪管理
+            </a>
+            <a href="/admin/artists" class="flex items-center px-6 py-3 hover:bg-white/10 transition-colors" th:classappend="${activePage == 'artists' ? 'bg-blue-900 border-l-4 border-blue-500' : ''}">
+                <i class="fa fa-users mr-3"></i>
+                艺术家管理
+            </a>
+
+            <a href="/admin/news" class="flex items-center px-6 py-3 hover:bg-white/10 transition-colors" th:classappend="${activePage == 'news' ? 'bg-blue-900 border-l-4 border-blue-500' : ''}">
+                <i class="fa fa-newspaper-o mr-3"></i>
+                新闻管理
+            </a>
+            <a href="/admin/orders" class="flex items-center px-6 py-3 hover:bg-white/10 transition-colors" th:classappend="${activePage == 'orders' ? 'bg-blue-900 border-l-4 border-blue-500' : ''}">
+                <i class="fa fa-shopping-cart mr-3"></i>
+                订单管理
+            </a>
+            <a href="/admin/users" class="flex items-center px-6 py-3 hover:bg-white/10 transition-colors" th:classappend="${activePage == 'users' ? 'bg-blue-900 border-l-4 border-blue-500' : ''}">
+                <i class="fa fa-users mr-3"></i>
+                用户管理
+            </a>
+            <a href="/admin/forms" class="flex items-center px-6 py-3 hover:bg-white/10 transition-colors" th:classappend="${activePage == 'forms' ? 'bg-blue-900 border-l-4 border-blue-500' : ''}">
+                <i class="fa fa-wpforms mr-3"></i>
+                表单管理
+            </a>
+            <a href="/admin/settings" class="flex items-center px-6 py-3 hover:bg-white/10 transition-colors" th:classappend="${activePage == 'settings' ? 'bg-blue-900 border-l-4 border-blue-500' : ''}">
+                <i class="fa fa-cog mr-3"></i>
+                系统设置
+            </a>
+        </nav>
+        
+        <div class="absolute bottom-0 left-0 right-0 p-6">
+            <a href="/" class="flex items-center text-white/80 hover:text-white transition-colors">
+                <i class="fa fa-arrow-left mr-2"></i>
+                返回前台
+            </a>
+        </div>
+    </div>
+</div>

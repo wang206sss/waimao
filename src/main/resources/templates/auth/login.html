@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 - Rollins Saxophone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#D4AF37',
+                        secondary: '#1A365D',
+                        accent: '#3B82F6',
+                        neutral: {
+                            100: '#F5F7FA',
+                            200: '#E5E6EB',
+                            300: '#C9CDD4',
+                            400: '#86909C',
+                            500: '#4E5969',
+                            600: '#272E3B',
+                            700: '#1D2129',
+                            800: '#0A0C10',
+                        }
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                    }
+                },
+            }
+        }
+    </script>
+</head>
+<body class="font-inter bg-neutral-100 min-h-screen flex items-center justify-center">
+    <div class="w-full max-w-md">
+        <!-- Logo -->
+        <div class="text-center mb-8">
+            <div class="flex items-center justify-center mb-4">
+                <i class="fa fa-music text-primary text-4xl mr-3"></i>
+                <span class="text-2xl font-bold text-neutral-800">Rollins Saxophone</span>
+            </div>
+            <p class="text-neutral-600">欢迎回来，请登录您的账户</p>
+        </div>
+
+        <!-- 登录表单 -->
+        <div class="bg-white rounded-xl shadow-lg p-8">
+            <!-- 成功/错误消息 -->
+            <div th:if="${success}" class="mb-4 p-4 bg-green-100 border border-green-400 text-green-700 rounded-lg">
+                <span th:text="${success}"></span>
+            </div>
+            <div th:if="${error}" class="mb-4 p-4 bg-red-100 border border-red-400 text-red-700 rounded-lg">
+                <span th:text="${error}"></span>
+            </div>
+
+            <form th:action="@{/login}" method="post">
+                <div class="mb-6">
+                    <label for="username" class="block text-sm font-medium text-neutral-700 mb-2">用户名</label>
+                    <div class="relative">
+                        <i class="fa fa-user absolute left-3 top-1/2 transform -translate-y-1/2 text-neutral-400"></i>
+                        <input type="text" id="username" name="username" required
+                               class="w-full pl-10 pr-4 py-3 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors"
+                               placeholder="请输入用户名">
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <label for="password" class="block text-sm font-medium text-neutral-700 mb-2">密码</label>
+                    <div class="relative">
+                        <i class="fa fa-lock absolute left-3 top-1/2 transform -translate-y-1/2 text-neutral-400"></i>
+                        <input type="password" id="password" name="password" required
+                               class="w-full pl-10 pr-4 py-3 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors"
+                               placeholder="请输入密码">
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between mb-6">
+                    <label class="flex items-center">
+                        <input type="checkbox" name="remember-me" class="w-4 h-4 text-primary border-neutral-300 rounded focus:ring-primary/50">
+                        <span class="ml-2 text-sm text-neutral-600">记住我</span>
+                    </label>
+                    <a href="#" class="text-sm text-primary hover:text-primary/80">忘记密码？</a>
+                </div>
+
+                <button type="submit" 
+                        class="w-full bg-primary text-white py-3 px-4 rounded-lg font-medium hover:bg-primary/90 transition-colors focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2">
+                    登录
+                </button>
+            </form>
+
+            <div class="mt-6 text-center">
+                <p class="text-sm text-neutral-600">
+                    还没有账户？
+                    <a href="/auth/register" class="text-primary hover:text-primary/80 font-medium">立即注册</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- 返回首页 -->
+        <div class="text-center mt-6">
+            <a href="/" class="text-sm text-neutral-500 hover:text-primary transition-colors">
+                <i class="fa fa-arrow-left mr-1"></i>
+                返回首页
+            </a>
+        </div>
+    </div>
+</body>
+</html>

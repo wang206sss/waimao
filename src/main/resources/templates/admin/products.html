@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>产品管理 - Rollins Saxophone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#D4AF37',
+                        secondary: '#1A365D',
+                        accent: '#3B82F6',
+                        neutral: {
+                            100: '#F5F7FA',
+                            200: '#E5E6EB',
+                            300: '#C9CDD4',
+                            400: '#86909C',
+                            500: '#4E5969',
+                            600: '#272E3B',
+                            700: '#1D2129',
+                            800: '#0A0C10',
+                        }
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                    }
+                },
+            }
+        }
+    </script>
+    <style>
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: 256px;
+            z-index: 50;
+        }
+        .main-content {
+            margin-left: 256px;
+            min-height: 100vh;
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* 分页样式 */
+        .pagination-item {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 32px;
+            height: 32px;
+            margin: 0 2px;
+            border: 1px solid #d9d9d9;
+            border-radius: 6px;
+            background: #fff;
+            cursor: pointer;
+            transition: all 0.2s;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        
+        /* 去掉number输入框的上下箭头 */
+        input[type="number"]::-webkit-outer-spin-button,
+        input[type="number"]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        
+        input[type="number"] {
+            -moz-appearance: textfield;
+            appearance: textfield;
+        }
+        
+        .pagination-item:hover {
+            border-color: #1890ff;
+            color: #1890ff;
+        }
+        
+        .pagination-item-active {
+            border-color: #1890ff;
+            background: #1890ff;
+            color: #fff;
+        }
+        
+        .pagination-item-active:hover {
+            border-color: #40a9ff;
+            background: #40a9ff;
+            color: #fff;
+        }
+        
+        .pagination-disabled {
+            cursor: not-allowed;
+            color: rgba(0, 0, 0, 0.25);
+            border-color: #d9d9d9;
+            background: #f5f5f5;
+        }
+        
+        .pagination-disabled:hover {
+            border-color: #d9d9d9;
+            color: rgba(0, 0, 0, 0.25);
+        }
+        
+        .pagination-item-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            color: inherit;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+        
+        .pagination-item-link:focus {
+            outline: none;
+        }
+        
+        .pagination-options {
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        /* 消息通知样式 */
+        .notification {
+            animation: slideIn 0.3s ease-out;
+            min-width: 300px;
+        }
+        
+        .notification.fade-out {
+            animation: fadeOut 0.3s ease-out forwards;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateX(100%);
+            }
+        }
+
+        /* 状态栏图标与徽章统一样式 */
+        .status-cell span {
+            display: inline-flex;
+            align-items: center;
+            line-height: 1;
+        }
+        .status-cell .fa {
+            width: 16px;
+            height: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9999px;
+            background-color: rgba(255, 255, 255, 0.65);
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.06), 0 1px 1px rgba(0,0,0,0.04);
+            margin-right: 6px;
+        }
+        .status-cell span:hover .fa {
+            transform: scale(1.05);
+            transition: transform 0.15s ease;
+        }
+        /* 徽章之间的竖向间距更紧凑一点 */
+        .status-cell .inline-flex {
+            margin-top: 2px;
+            margin-bottom: 2px;
+        }
+    </style>
+</head>
+<body class="font-inter bg-gradient-to-br from-blue-50 to-indigo-100">
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+    <!-- 主内容区 -->
+    <div class="main-content p-8">
+        <!-- 消息提示区域 -->
+        <div id="notification-container" class="fixed top-4 right-4 z-50 space-y-2">
+            <div th:if="${message}" class="notification success bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg flex items-center">
+                <i class="fa fa-check-circle mr-2"></i>
+                <span th:text="${message}"></span>
+            </div>
+            <div th:if="${error}" class="notification error bg-red-500 text-white px-6 py-3 rounded-lg shadow-lg flex items-center">
+                <i class="fa fa-exclamation-circle mr-2"></i>
+                <span th:text="${error}"></span>
+            </div>
+        </div>
+
+        <!-- 顶部导航 -->
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
+            <div>
+                <h1 class="text-4xl font-bold text-gray-800 mb-2">产品管理</h1>
+                <p class="text-gray-600">管理和维护产品信息</p>
+            </div>
+            <div class="flex flex-wrap gap-3">
+                <a href="/admin/products/new" class="bg-gradient-to-r from-primary to-primary/90 text-white px-6 py-3 rounded-xl hover:from-primary/90 hover:to-primary transition-all duration-300 transform hover:scale-105 shadow-lg">
+                    <i class="fa fa-plus mr-2"></i>
+                    添加产品
+                </a>
+                <a href="/admin/products/featured" class="bg-gradient-to-r from-secondary to-secondary/90 text-white px-6 py-3 rounded-xl hover:from-secondary/90 hover:to-secondary transition-all duration-300 transform hover:scale-105 shadow-lg">
+                    <i class="fa fa-star mr-2"></i>
+                    特色产品管理
+                </a>
+                <a href="/admin/new-categories" class="bg-gradient-to-r from-accent to-accent/90 text-white px-6 py-3 rounded-xl hover:from-accent/90 hover:to-accent transition-all duration-300 transform hover:scale-105 shadow-lg">
+                    <i class="fa fa-tags mr-2"></i>
+                    分类管理
+                </a>
+                <button onclick="createTestProducts()" class="bg-gradient-to-r from-green-500 to-green-600 text-white px-6 py-3 rounded-xl hover:from-green-600 hover:to-green-700 transition-all duration-300 transform hover:scale-105 shadow-lg">
+                    <i class="fa fa-database mr-2"></i>
+                    创建测试数据
+                </button>
+            </div>
+        </div>
+
+        <!-- 统计信息 -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+            <div class="bg-white rounded-2xl shadow-lg p-6 card-hover border-l-4 border-blue-500">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-600">总产品数</p>
+                        <p class="text-2xl font-bold text-gray-800" th:text="${products != null ? products.size() : 0}">0</p>
+                    </div>
+                    <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
+                        <i class="fa fa-cube text-blue-600 text-xl"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl shadow-lg p-6 card-hover border-l-4 border-green-500">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-600">有库存</p>
+                                                 <p class="text-2xl font-bold text-gray-800" th:text="${products != null ? #lists.size(products.?[stockQuantity > 0]) : 0}">0</p>
+                    </div>
+                    <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
+                        <i class="fa fa-check-circle text-green-600 text-xl"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl shadow-lg p-6 card-hover border-l-4 border-yellow-500">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-600">缺货</p>
+                                                 <p class="text-2xl font-bold text-gray-800" th:text="${products != null ? #lists.size(products.?[stockQuantity <= 0]) : 0}">0</p>
+                    </div>
+                    <div class="w-12 h-12 bg-yellow-100 rounded-xl flex items-center justify-center">
+                        <i class="fa fa-exclamation-triangle text-yellow-600 text-xl"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl shadow-lg p-6 card-hover border-l-4 border-purple-500">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-600">总价值</p>
+                                                 <p class="text-2xl font-bold text-gray-800" th:with="totalValue=${products != null ? #aggregates.sum(products.![price]) : 0}" th:text="${'¥' + #numbers.formatDecimal(totalValue, 1, 2)}">¥0.00</p>
+                    </div>
+                    <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
+                        <i class="fa fa-money text-purple-600 text-xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 搜索和筛选 -->
+        <div class="bg-white rounded-2xl shadow-lg p-6 mb-6 card-hover">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-semibold text-gray-800">搜索和筛选</h3>
+                <a href="/admin/products" class="text-primary hover:text-primary/80 text-sm font-medium">
+                    <i class="fa fa-refresh mr-1"></i>清除筛选
+                </a>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">搜索产品</label>
+                    <div class="relative">
+                        <form method="get" action="/admin/products" class="flex">
+                            <input type="text" name="search" placeholder="输入产品名称或型号..." 
+                                   th:value="${searchKeyword}"
+                                   class="w-full px-4 py-3 pl-10 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary">
+                            <button type="submit" class="ml-2 px-4 py-3 bg-primary text-white rounded-xl hover:bg-primary/90 transition-colors" title="搜索产品">
+                                <i class="fa fa-search"></i>
+                            </button>
+                            <input type="hidden" name="category" th:value="${selectedCategory}">
+                            <input type="hidden" name="priceRange" th:value="${selectedPriceRange}">
+                        </form>
+                        <i class="fa fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 pointer-events-none"></i>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">产品分类</label>
+                    <form method="get" action="/admin/products" class="flex">
+                        <select name="category" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary" title="产品分类筛选" onchange="this.form.submit()">
+                            <option value="">所有分类</option>
+                            <option th:each="category : ${allCategories}" th:value="${category}" th:text="${category}" th:selected="${category == selectedCategory}"></option>
+                        </select>
+                        <input type="hidden" name="search" th:value="${searchKeyword}">
+                        <input type="hidden" name="priceRange" th:value="${selectedPriceRange}">
+                    </form>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">价格范围</label>
+                    <form method="get" action="/admin/products" class="flex">
+                        <select name="priceRange" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary" title="价格范围筛选" onchange="this.form.submit()">
+                            <option value="">所有价格</option>
+                            <option value="0-5000" th:selected="${selectedPriceRange == '0-5000'}">¥5,000以下</option>
+                            <option value="5000-10000" th:selected="${selectedPriceRange == '5000-10000'}">¥5,000-10,000</option>
+                            <option value="10000-20000" th:selected="${selectedPriceRange == '10000-20000'}">¥10,000-20,000</option>
+                            <option value="20000+" th:selected="${selectedPriceRange == '20000+'}">¥20,000以上</option>
+                        </select>
+                        <input type="hidden" name="search" th:value="${searchKeyword}">
+                        <input type="hidden" name="category" th:value="${selectedCategory}">
+                    </form>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">库存状态</label>
+                    <select class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary" title="库存状态筛选">
+                        <option value="">所有状态</option>
+                        <option value="inStock">有库存</option>
+                        <option value="outOfStock">缺货</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- 产品列表 -->
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+            <div class="px-6 py-4 border-b border-gray-200">
+                <h3 class="text-lg font-semibold text-gray-800">产品列表</h3>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-4 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">更新时间</th>
+                            <th class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">产品信息</th>
+                            <th class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">分类</th>
+                            <th class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">售卖价</th>
+                            <th class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">库存</th>
+                            <th class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">状态</th>
+                            <th class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        <tr th:each="product : ${products != null ? products : {}}" class="hover:bg-gray-50 transition-colors">
+                            <td class="px-6 py-4">
+                                <div class="flex flex-col items-center justify-center text-center leading-tight">
+                                    <div class="text-sm text-gray-700" th:text="${(product.updatedAt != null ? #temporals.format(product.updatedAt, 'HH:mm') : (product.createdAt != null ? #temporals.format(product.createdAt, 'HH:mm') : '-'))}">--:--</div>
+                                    <div class="text-xs text-gray-400 mt-1" th:text="${(product.updatedAt != null ? #temporals.format(product.updatedAt, 'yyyy-MM-dd') : (product.createdAt != null ? #temporals.format(product.createdAt, 'yyyy-MM-dd') : '-'))}">----</div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="flex items-center">
+                                    <div class="w-12 h-12 bg-neutral-200 rounded-xl flex items-center justify-center mr-4">
+                                        <i class="fa fa-music text-neutral-500"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-medium text-gray-900" th:text="${product.name}">产品名称</div>
+                                        <div class="text-sm text-gray-500" th:text="${product.model}">型号</div>
+                                        <div class="text-xs text-gray-400" th:text="${product.briefDescription}">描述</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800" th:text="${product.category}">分类</span>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="text-sm font-medium text-gray-900">
+                                    <span th:text="${product.displayPrice}">¥0.00</span>
+                                </div>
+                                <div class="text-xs text-gray-500" th:if="${product.originalPrice != null and product.originalPrice > 0}" th:text="${'原价: ¥' + #numbers.formatDecimal(product.originalPrice, 1, 2)}">原价: ¥0.00</div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="text-sm text-gray-900" th:text="${product.stockQuantity}">0</div>
+                                <div class="text-xs text-gray-500" th:if="${product.stockQuantity < 10 and product.stockQuantity > 0}">库存紧张</div>
+                            </td>
+                            <td class="px-6 py-4 status-cell">
+                                <div class="flex flex-col space-y-1">
+                                    <!-- 产品状态 -->
+                                    <span th:if="${product.status == 'draft'}" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-800">
+                                        <i class="fa fa-file-text-o mr-1"></i>未上架
+                                    </span>
+                                    <span th:if="${product.status == 'published'}" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                        <i class="fa fa-check-circle mr-1"></i>已上架
+                                    </span>
+                                    <!-- 库存状态 -->
+                                    <span th:if="${product.stockQuantity != null and product.stockQuantity > 0}" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                                        <i class="fa fa-warehouse mr-1"></i>有库存
+                                    </span>
+                                    <span th:unless="${product.stockQuantity != null and product.stockQuantity > 0}" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+                                        <i class="fa fa-times-circle mr-1"></i>缺货
+                                    </span>
+                                    <!-- 推荐状态 -->
+                                    <span th:if="${product.featured}" data-badge="featured" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                                        <i class="fa fa-star mr-1"></i>推荐
+                                    </span>
+                                    
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="flex items-center space-x-2">
+                                    <a th:href="@{'/admin/products/' + ${product.id} + '/edit'}" 
+                                       class="text-blue-600 hover:text-blue-800 p-2 rounded-lg hover:bg-blue-50 transition-colors" title="编辑">
+                                        <i class="fa fa-edit"></i>
+                                    </a>
+                                    <a th:href="@{'/admin/products/' + ${product.id}}" 
+                                       class="text-green-600 hover:text-green-800 p-2 rounded-lg hover:bg-green-50 transition-colors" title="查看">
+                                        <i class="fa fa-eye"></i>
+                                      </a>
+                                      <button class="text-yellow-600 hover:text-yellow-800 p-2 rounded-lg hover:bg-yellow-50 transition-colors toggle-featured" 
+                                              th:data-id="${product.id}" 
+                                              th:data-featured="${product.featured}" 
+                                              title="${product.featured ? '取消推荐' : '设为推荐'}">
+                                          <i class="fa fa-star" th:classappend="${product.featured ? 'text-yellow-500' : 'text-gray-400'}"></i>
+                                      </button>
+                                      <button th:onclick="'deleteProduct(' + ${product.id} + ')'" 
+                                            class="text-red-600 hover:text-red-800 p-2 rounded-lg hover:bg-red-50 transition-colors" title="删除">
+                                        <i class="fa fa-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr th:if="${products == null or products.empty}">
+                            <td colspan="6" class="px-6 py-12 text-center">
+                                <div class="flex flex-col items-center">
+                                    <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mb-4">
+                                        <i class="fa fa-cube text-gray-400 text-2xl"></i>
+                                    </div>
+                                    <h3 class="text-lg font-medium text-gray-900 mb-2">暂无产品</h3>
+                                    <p class="text-gray-500 mb-4">开始添加您的第一个产品</p>
+                                    <a href="/admin/products/new" class="bg-primary text-white px-6 py-2 rounded-lg hover:bg-primary/90 transition-colors">
+                                        <i class="fa fa-plus mr-2"></i>添加产品
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 分页组件 -->
+        <div class="mt-6" th:if="${totalItems > 0}">
+            <ul class="flex items-center justify-end space-x-1 text-sm">
+                <!-- 总数量 -->
+                <li class="text-gray-600 mr-4">
+                    共 <span class="font-medium text-gray-800" th:text="${totalItems}">0</span> 件商品
+                </li>
+                
+                <!-- 上一页 -->
+                <li th:if="${currentPage > 0}" title="上一页" class="pagination-item">
+                    <a th:href="@{/admin/products(sort=latest, page=${currentPage - 1}, size=${size}, category=${selectedCategory}, search=${searchKeyword}, priceRange=${selectedPriceRange})}"
+                       class="pagination-item-link">
+                        <svg viewBox="64 64 896 896" width="1em" height="1em" fill="currentColor" aria-hidden="true">
+                            <path d="M724 218.3V141c0-6.7-7.7-10.4-12.9-6.3L260.3 486.8a31.86 31.86 0 000 50.3l450.8 352.1c5.3 4.1 12.9.4 12.9-6.3v-77.3c0-4.9-2.3-9.6-6.1-12.6l-360-281 360-281.1c3.8-3 6.1-7.7 6.1-12.6z"></path>
+                        </svg>
+                    </a>
+                </li>
+                <li th:unless="${currentPage > 0}" title="上一页" class="pagination-item pagination-disabled">
+                    <button class="pagination-item-link" disabled title="上一页" aria-label="上一页">
+                        <svg viewBox="64 64 896 896" width="1em" height="1em" fill="currentColor" aria-hidden="true">
+                            <path d="M724 218.3V141c0-6.7-7.7-10.4-12.9-6.3L260.3 486.8a31.86 31.86 0 000 50.3l450.8 352.1c5.3 4.1 12.9.4 12.9-6.3v-77.3c0-4.9-2.3-9.6-6.1-12.6l-360-281 360-281.1c3.8-3 6.1-7.7 6.1-12.6z"></path>
+                        </svg>
+                    </button>
+                </li>
+                
+                <!-- 页码 -->
+                <li th:each="pageNum : ${#numbers.sequence(0, totalPages - 1)}" 
+                    th:title="${pageNum + 1}" 
+                    th:class="${pageNum == currentPage ? 'pagination-item pagination-item-active' : 'pagination-item'}">
+                    <a th:href="@{/admin/products(sort=latest, page=${pageNum}, size=${size}, category=${selectedCategory}, search=${searchKeyword}, priceRange=${selectedPriceRange})}"
+                       th:text="${pageNum + 1}"
+                       class="pagination-item-link">
+                    </a>
+                </li>
+                
+                <!-- 下一页 -->
+                <li th:if="${currentPage < totalPages - 1}" title="下一页" class="pagination-item">
+                    <a th:href="@{/admin/products(sort=latest, page=${currentPage + 1}, size=${size}, category=${selectedCategory}, search=${searchKeyword}, priceRange=${selectedPriceRange})}"
+                       class="pagination-item-link">
+                        <svg viewBox="64 64 896 896" width="1em" height="1em" fill="currentColor" aria-hidden="true">
+                            <path d="M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"></path>
+                        </svg>
+                    </a>
+                </li>
+                <li th:unless="${currentPage < totalPages - 1}" title="下一页" class="pagination-item pagination-disabled">
+                    <button class="pagination-item-link" disabled title="下一页" aria-label="下一页">
+                        <svg viewBox="64 64 896 896" width="1em" height="1em" fill="currentColor" aria-hidden="true">
+                            <path d="M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"></path>
+                        </svg>
+                    </button>
+                </li>
+                
+                <!-- 每页显示选择器 -->
+                <li class="pagination-options ml-4">
+                    <div class="relative">
+                        <select id="pageSize" class="appearance-none bg-white border border-gray-300 rounded px-3 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 cursor-pointer pr-8" onchange="changePageSize(this.value)" title="选择每页显示的商品数量" aria-label="每页显示数量">
+                            <option value="10" th:selected="${size == 10}">10 条/页</option>
+                            <option value="20" th:selected="${size == 20}">20 条/页</option>
+                            <option value="50" th:selected="${size == 50}">50 条/页</option>
+                            <option value="100" th:selected="${size == 100}">100 条/页</option>
+                        </select>
+                        <div class="absolute inset-y-0 right-0 flex items-center pr-2 pointer-events-none">
+                            <svg viewBox="64 64 896 896" width="1em" height="1em" fill="currentColor" class="text-gray-400">
+                                <path d="M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </li>
+                
+                <!-- 跳转页面 -->
+                <li class="pagination-options ml-4">
+                    <div class="flex items-center space-x-1 text-sm">
+                        <span class="text-gray-600">跳至</span>
+                        <input type="number" id="jumpToPage" th:max="${totalPages}" min="1"
+                               class="w-12 px-2 py-1.5 text-sm border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 text-center"
+                               placeholder="页码" title="输入要跳转的页码" aria-label="跳转页码">
+                        <span class="text-gray-600">页</span>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- 快速操作 -->
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white rounded-2xl shadow-lg p-6 card-hover">
+                <div class="flex items-center mb-4">
+                    <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mr-3">
+                        <i class="fa fa-upload text-blue-600"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800">批量导入</h3>
+                </div>
+                <p class="text-gray-600 text-sm mb-4">通过Excel文件批量导入产品信息</p>
+                <button class="w-full bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition-colors">
+                    <i class="fa fa-upload mr-2"></i>导入产品
+                </button>
+            </div>
+            
+            <div class="bg-white rounded-2xl shadow-lg p-6 card-hover">
+                <div class="flex items-center mb-4">
+                    <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center mr-3">
+                        <i class="fa fa-download text-green-600"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800">导出数据</h3>
+                </div>
+                <p class="text-gray-600 text-sm mb-4">导出产品数据为Excel或CSV格式</p>
+                <button class="w-full bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 transition-colors">
+                    <i class="fa fa-download mr-2"></i>导出产品
+                </button>
+            </div>
+            
+            <div class="bg-white rounded-2xl shadow-lg p-6 card-hover">
+                <div class="flex items-center mb-4">
+                    <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center mr-3">
+                        <i class="fa fa-chart-bar text-purple-600"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800">库存分析</h3>
+                </div>
+                <p class="text-gray-600 text-sm mb-4">查看库存统计和销售分析</p>
+                <button class="w-full bg-purple-500 text-white px-4 py-2 rounded-lg hover:bg-purple-600 transition-colors">
+                    <i class="fa fa-chart-bar mr-2"></i>查看分析
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 分页大小切换函数
+        function changePageSize(size) {
+            // 获取当前URL参数
+            const urlParams = new URLSearchParams(window.location.search);
+            
+            // 更新size参数
+            urlParams.set('size', size);
+            // 重置到第一页
+            urlParams.set('page', '0');
+            
+            // 构建新的URL
+            const newUrl = window.location.pathname + '?' + urlParams.toString();
+            window.location.href = newUrl;
+        }
+        
+        // 跳转页面函数
+        function jumpToPage() {
+            const pageInput = document.getElementById('jumpToPage');
+            const targetPage = parseInt(pageInput.value);
+            const maxPage = parseInt(pageInput.getAttribute('max'));
+            
+            // 如果输入为空，直接返回，不显示错误
+            if (pageInput.value.trim() === '') {
+                return;
+            }
+            
+            // 验证页码有效性
+            if (isNaN(targetPage) || targetPage < 1 || targetPage > maxPage) {
+                // 使用更友好的错误提示
+                showNotification('请输入有效的页码（1-' + maxPage + '）', 'error');
+                // 清空输入框
+                pageInput.value = '';
+                // 聚焦到输入框
+                pageInput.focus();
+                return;
+            }
+            
+            // 获取当前URL参数
+            const urlParams = new URLSearchParams(window.location.search);
+            
+            // 更新page参数（注意：后端使用0-based索引，所以需要减1）
+            urlParams.set('page', (targetPage - 1).toString());
+            
+            // 构建新的URL
+            const newUrl = window.location.pathname + '?' + urlParams.toString();
+            window.location.href = newUrl;
+        }
+        
+        // 为跳转输入框添加回车键支持和失焦跳转
+        document.addEventListener('DOMContentLoaded', function() {
+            const jumpInput = document.getElementById('jumpToPage');
+            if (jumpInput) {
+                jumpInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        jumpToPage();
+                    }
+                });
+                
+                // 失焦时自动跳转（只有在有内容时才跳转）
+                jumpInput.addEventListener('blur', function() {
+                    if (this.value.trim() !== '') {
+                        jumpToPage();
+                    }
+                });
+                
+                // 添加输入验证，实时清除无效字符
+                jumpInput.addEventListener('input', function() {
+                    // 只允许数字
+                    this.value = this.value.replace(/[^0-9]/g, '');
+                });
+            }
+        });
+        
+        function deleteProduct(productId) {
+            if (confirm('确定要删除这个产品吗？此操作不可恢复！')) {
+                fetch(`/admin/products/${productId}/delete`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        // 显示成功消息
+                        showNotification('产品删除成功', 'success');
+                        // 延迟刷新页面
+                        setTimeout(() => {
+                            location.reload();
+                        }, 1000);
+                    } else {
+                        showNotification('删除失败: ' + data.message, 'error');
+                    }
+                })
+                .catch(error => {
+                    console.error('删除产品失败:', error);
+                    showNotification('删除失败，请重试', 'error');
+                });
+            }
+        }
+        
+        function showNotification(message, type) {
+            // 移除之前的通知
+            const existingNotifications = document.querySelectorAll('.notification-toast');
+            existingNotifications.forEach(notification => notification.remove());
+            
+            // 创建通知元素
+            const notification = document.createElement('div');
+            notification.className = `notification-toast fixed top-4 right-4 px-6 py-3 rounded-lg shadow-lg z-50 transform transition-all duration-300 ${
+                type === 'success' ? 'bg-green-500 text-white' : 'bg-red-500 text-white'
+            }`;
+            
+            // 添加关闭按钮
+            notification.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <span>${message}</span>
+                    <button onclick="this.parentElement.parentElement.remove()" class="ml-3 text-white hover:text-gray-200 focus:outline-none">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                        </svg>
+                    </button>
+                </div>
+            `;
+            
+            // 添加到页面
+            document.body.appendChild(notification);
+            
+            // 5秒后自动移除
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+        
+        function createTestProducts() {
+            if (confirm('确定要创建测试产品数据吗？这将添加3个示例产品。')) {
+                fetch('/admin/create-test-products', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        showNotification('测试产品创建成功', 'success');
+                        setTimeout(() => {
+                            location.reload();
+                        }, 1000);
+                    } else {
+                        showNotification('创建失败: ' + data.message, 'error');
+                    }
+                })
+                .catch(error => {
+                    console.error('创建测试产品失败:', error);
+                    showNotification('创建失败，请重试', 'error');
+                });
+            }
+        }
+        
+        $(document).ready(function() {
+            // 切换特色状态按钮点击事件
+            $('.toggle-featured').click(function() {
+                var productId = $(this).data('id');
+                var isFeatured = $(this).data('featured');
+                var button = $(this);
+                var icon = button.find('i');
+
+                // 发送请求更新特色状态
+                $.ajax({
+                    url: '/admin/products/' + productId + '/featured',
+                    type: 'POST',
+                    data: { featured: !isFeatured },
+                    success: function() {
+                        // 更新按钮数据和图标
+                        button.data('featured', !isFeatured);
+                        button.attr('title', isFeatured ? '设为推荐' : '取消推荐');
+
+                        if (isFeatured) {
+                            icon.removeClass('text-yellow-500').addClass('text-gray-400');
+                        } else {
+                            icon.removeClass('text-gray-400').addClass('text-yellow-500');
+                        }
+
+                        // 同步更新状态栏中的“推荐”徽章（实时变动，无需刷新）
+                        var row = button.closest('tr');
+                        var statusWrap = row.find('.status-cell > div');
+                        var featuredBadge = statusWrap.find('span[data-badge="featured"]');
+
+                        if (!isFeatured) {
+                            // 现在已设为推荐：如无徽章则添加
+                            if (featuredBadge.length === 0) {
+                                var badgeHtml = '\n                                    <span data-badge="featured" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">\n                                        <i class="fa fa-star mr-1"></i>推荐\n                                    </span>\n                                ';
+                                statusWrap.append(badgeHtml);
+                            }
+                        } else {
+                            // 现在取消推荐：移除徽章
+                            if (featuredBadge.length > 0) {
+                                featuredBadge.remove();
+                            } else {
+                                // 兼容后端首次渲染无 data-badge 的情况：按图标匹配
+                                var legacy = statusWrap.find('span .fa-star').closest('span');
+                                legacy.remove();
+                            }
+                        }
+                    },
+                    error: function() {
+                        alert('操作失败，请重试');
+                    }
+                });
+            });
+        });
+          // 自动隐藏消息通知
+        document.addEventListener('DOMContentLoaded', function() {
+            const notifications = document.querySelectorAll('.notification');
+            notifications.forEach(function(notification) {
+                // 3秒后自动隐藏
+                setTimeout(function() {
+                    notification.classList.add('fade-out');
+                    setTimeout(function() {
+                        notification.remove();
+                    }, 300);
+                }, 3000);
+            });
+        });
+
+        // 显示自定义通知的函数
+        function showCustomNotification(message, type = 'success') {
+            const container = document.getElementById('notification-container');
+            const notification = document.createElement('div');
+            notification.className = `notification ${type} ${type === 'success' ? 'bg-green-500' : 'bg-red-500'} text-white px-6 py-3 rounded-lg shadow-lg flex items-center`;
+            
+            const icon = type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle';
+            notification.innerHTML = `
+                <i class="fa ${icon} mr-2"></i>
+                <span>${message}</span>
+            `;
+            
+            container.appendChild(notification);
+            
+            // 3秒后自动隐藏
+            setTimeout(function() {
+                notification.classList.add('fade-out');
+                setTimeout(function() {
+                    notification.remove();
+                }, 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
